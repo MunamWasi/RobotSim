@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "robotsim"
 version = "0.6.0"
 description = "A small, hackable 6-axis robot arm simulator with an agent API, benchmarks and a web studio"
+license = {text = "Apache-2.0"}
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [

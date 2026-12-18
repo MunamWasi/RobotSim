@@ -481,3 +481,7 @@ including Studio, and [CONTRIBUTING.md](CONTRIBUTING.md) to add to the project.
 - One simulator per daemon connection. With `--gui`, connect one client at a time.
 - Agents loaded from files run in the daemon's process with no sandbox. Only run agents
   you trust.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
