@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+.pytest_cache/
+
+# Node
+node_modules/
+studio-ui/dist/
+
+# RobotSim output
+runs/
+results*.json
+*.jsonl
+
+# Local tooling and OS files
+.claude/settings.local.json
+.DS_Store
+.env
+.run/
+.mcp.json.local
+*.log
+.coverage
+htmlcov/
+.idea/
+.vscode/

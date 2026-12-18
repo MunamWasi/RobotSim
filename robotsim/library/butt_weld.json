@@ -1,0 +1,16 @@
+{
+  "robotsim": "0.4",
+  "name": "Butt weld",
+  "description": "Two steel plates lie edge to edge. Run the torch along the seam until they are one piece.",
+  "group": "Welding",
+  "order": 1,
+  "robot": {"head": "welder"},
+  "objects": [
+    {"type": "plate", "name": "left_plate", "material": "steel", "at": [0.5, -0.04]},
+    {"type": "plate", "name": "right_plate", "material": "steel", "at": [0.5, 0.04]}
+  ],
+  "goals": [
+    {"type": "welded", "objects": ["left_plate", "right_plate"]}
+  ],
+  "time_limit": 60
+}

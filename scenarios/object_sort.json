@@ -1,0 +1,19 @@
+{
+  "robotsim": "0.4",
+  "name": "Object Sort",
+  "robot": {"head": "gripper"},
+  "objects": [
+    {"type": "screwdriver", "name": "screwdriver", "at": [0.496, -0.213]},
+    {"type": "u_bolt", "name": "u_bolt", "at": [0.593, 0.057]},
+    {"type": "domino", "name": "domino", "at": [0.36, -0.1]},
+    {"type": "peg", "name": "peg", "at": [0.36, 0.1]},
+    {"type": "domino", "name": "domino_2", "at": [0.46, 0.24]},
+    {"type": "brick", "name": "brick", "at": [0.66, -0.19]},
+    {"type": "can", "name": "can", "at": [0.66, 0.24]},
+    {"type": "peg", "name": "peg_2", "at": [0.46, 0]},
+    {"type": "weight", "name": "weight", "at": [0.36, -0.24]},
+    {"type": "pallet", "name": "pallet", "at": [0.56, -0.1]},
+    {"type": "zone", "name": "zone", "at": [0.56, 0.19]}
+  ],
+  "goals": []
+}

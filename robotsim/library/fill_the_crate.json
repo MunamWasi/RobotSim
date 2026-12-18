@@ -1,0 +1,15 @@
+{
+  "robotsim": "0.4",
+  "name": "Fill the crate",
+  "description": "Four bricks have to be packed into a crate. They only fit laid out in a row.",
+  "group": "Stacking and building",
+  "order": 3,
+  "objects": [
+    {"type": "crate", "name": "crate", "at": [0.55, 0.2], "fixed": true},
+    {"type": "box", "name": "block", "count": 4, "size": [0.05, 0.04, 0.04], "material": "wood", "at": {"x": [0.36, 0.62], "y": [-0.24, -0.02]}, "yaw": "random"}
+  ],
+  "goals": [
+    {"type": "inside", "object": "block*", "container": "crate"}
+  ],
+  "time_limit": 120
+}

@@ -1,0 +1,16 @@
+{
+  "robotsim": "0.4",
+  "name": "Wide load",
+  "description": "The parcel is 12 cm across, too wide for the stock gripper with room to spare. This gripper opens to 20 cm.",
+  "group": "Robot design",
+  "order": 2,
+  "robot": {"head": {"type": "gripper", "opening": 0.2, "force": 40}},
+  "objects": [
+    {"type": "platform", "name": "dock", "size": [0.24, 0.2, 0.04], "at": [0.55, 0.2]},
+    {"type": "box", "name": "parcel", "size": [0.16, 0.12, 0.08], "material": "cardboard", "at": [0.45, -0.1]}
+  ],
+  "goals": [
+    {"type": "on", "object": "parcel", "support": "dock"}
+  ],
+  "time_limit": 45
+}

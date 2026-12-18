@@ -1,0 +1,16 @@
+{
+  "robotsim": "0.4",
+  "name": "Tower",
+  "description": "Three wooden blocks, each smaller than the last. Stack them into a tower, largest at the bottom.",
+  "group": "Stacking and building",
+  "order": 1,
+  "objects": [
+    {"type": "box", "name": "base", "size": 0.06, "material": "wood", "at": [0.5, 0.0]},
+    {"type": "box", "name": "middle", "size": 0.05, "material": "wood", "at": "random", "yaw": "random"},
+    {"type": "box", "name": "top", "size": 0.04, "material": "wood", "at": "random", "yaw": "random"}
+  ],
+  "goals": [
+    {"type": "stacked", "objects": ["base", "middle", "top"]}
+  ],
+  "time_limit": 60
+}

@@ -1,0 +1,15 @@
+{
+  "robotsim": "0.4",
+  "name": "Dominoes",
+  "description": "Six dominoes in a row. One push on the first should bring down all of them.",
+  "group": "Pushing",
+  "order": 1,
+  "robot": {"head": "pusher"},
+  "objects": [
+    {"type": "domino", "count": 6, "at": [0.42, 0.0], "step": [0.035, 0]}
+  ],
+  "goals": [
+    {"type": "toppled", "object": "domino*"}
+  ],
+  "time_limit": 30
+}

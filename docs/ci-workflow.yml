@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      # PyBullet may compile from source here, which takes a few minutes.
+      - run: pip install -e ".[dev]"
+      # The suite includes every bundled scenario solved by its autopilot.
+      - run: python -m pytest
+      - name: Generated docs match the code
+        run: python scripts/build_docs.py --check
+      - name: Benchmark gates
+        run: |
+          python -m robotsim.bench --scenario sort_bolts --episodes 5 --min-success 1.0
+          python -m robotsim.bench --agent-path examples/agents/pick_place_agent.py \
+            --scenario stack_v0 --episodes 5 --min-success 1.0
+
+  studio-ui:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio-ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio-ui/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build

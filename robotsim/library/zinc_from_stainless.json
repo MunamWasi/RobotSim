@@ -1,0 +1,157 @@
+{
+  "robotsim": "0.4",
+  "name": "Zinc from stainless",
+  "description": "Six M8 parts that look alike: a bolt, a nut and a washer in zinc-plated steel, and the same three in stainless. Only the plated ones go in the tray, and the magnet sorts them by itself: it does not attract stainless steel.",
+  "group": "Hardware",
+  "order": 2,
+  "robot": {
+    "head": "magnet"
+  },
+  "objects": [
+    {
+      "type": "tray",
+      "name": "tray",
+      "size": [
+        0.2,
+        0.14,
+        0.03
+      ],
+      "at": [
+        0.5,
+        0.24
+      ],
+      "color": "blue"
+    },
+    {
+      "type": "hex_bolt",
+      "name": "zinc_bolt",
+      "size": "M8",
+      "length": "40 mm",
+      "at": {
+        "x": [
+          0.36,
+          0.64
+        ],
+        "y": [
+          -0.22,
+          0.06
+        ]
+      },
+      "pose": "lying"
+    },
+    {
+      "type": "hex_nut",
+      "name": "zinc_nut",
+      "size": "M8",
+      "at": {
+        "x": [
+          0.36,
+          0.64
+        ],
+        "y": [
+          -0.22,
+          0.06
+        ]
+      }
+    },
+    {
+      "type": "flat_washer",
+      "name": "zinc_washer",
+      "size": "M8",
+      "at": {
+        "x": [
+          0.36,
+          0.64
+        ],
+        "y": [
+          -0.22,
+          0.06
+        ]
+      }
+    },
+    {
+      "type": "hex_bolt",
+      "name": "stainless_bolt",
+      "size": "M8",
+      "length": "40 mm",
+      "material": "stainless_steel",
+      "at": {
+        "x": [
+          0.36,
+          0.64
+        ],
+        "y": [
+          -0.22,
+          0.06
+        ]
+      },
+      "pose": "lying"
+    },
+    {
+      "type": "hex_nut",
+      "name": "stainless_nut",
+      "size": "M8",
+      "material": "stainless_steel",
+      "at": {
+        "x": [
+          0.36,
+          0.64
+        ],
+        "y": [
+          -0.22,
+          0.06
+        ]
+      }
+    },
+    {
+      "type": "flat_washer",
+      "name": "stainless_washer",
+      "size": "M8",
+      "material": "stainless_steel",
+      "at": {
+        "x": [
+          0.36,
+          0.64
+        ],
+        "y": [
+          -0.22,
+          0.06
+        ]
+      }
+    }
+  ],
+  "goals": [
+    {
+      "type": "inside",
+      "object": "zinc*",
+      "container": "tray"
+    }
+  ],
+  "keep": [
+    {
+      "type": "not",
+      "goal": {
+        "type": "inside",
+        "object": "stainless_bolt",
+        "container": "tray"
+      }
+    },
+    {
+      "type": "not",
+      "goal": {
+        "type": "inside",
+        "object": "stainless_nut",
+        "container": "tray"
+      }
+    },
+    {
+      "type": "not",
+      "goal": {
+        "type": "inside",
+        "object": "stainless_washer",
+        "container": "tray"
+      }
+    }
+  ],
+  "time_limit": 90
+}

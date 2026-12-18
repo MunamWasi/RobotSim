@@ -1,0 +1,16 @@
+{
+  "robotsim": "0.4",
+  "name": "Put it away",
+  "description": "Pull the drawer open by its handle, put the block inside, and push the drawer shut.",
+  "group": "Fixtures",
+  "order": 1,
+  "objects": [
+    {"type": "drawer", "name": "cabinet", "at": [0.52, 0.22], "yaw": 90},
+    {"type": "box", "name": "block", "size": 0.04, "at": [0.40, -0.18], "yaw": 20}
+  ],
+  "goals": [
+    {"type": "inside", "object": "block", "container": "cabinet"},
+    {"type": "joint", "object": "cabinet", "state": "closed"}
+  ],
+  "time_limit": 90
+}

@@ -1,0 +1,15 @@
+{
+  "robotsim": "0.4",
+  "name": "Ball in the cup",
+  "description": "A rubber ball and a cup. The ball has to end up in the cup, which leaves little room for error.",
+  "group": "Pick and place",
+  "order": 2,
+  "objects": [
+    {"type": "cup", "name": "cup", "at": [0.55, 0.15], "fixed": true},
+    {"type": "ball", "name": "ball", "radius": 0.02, "material": "rubber", "color": "red", "at": [0.42, -0.12]}
+  ],
+  "goals": [
+    {"type": "inside", "object": "ball", "container": "cup"}
+  ],
+  "time_limit": 45
+}

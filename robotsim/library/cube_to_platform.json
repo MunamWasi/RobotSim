@@ -1,0 +1,15 @@
+{
+  "robotsim": "0.4",
+  "name": "Cube onto the platform",
+  "description": "The simplest job there is: take the cube and set it down on the platform.",
+  "group": "Pick and place",
+  "order": 1,
+  "objects": [
+    {"type": "platform", "name": "platform", "at": [0.58, 0.18]},
+    {"type": "box", "name": "cube", "size": 0.05, "material": "wood", "color": "orange", "at": {"x": [0.4, 0.55], "y": [-0.22, -0.05]}, "yaw": "random"}
+  ],
+  "goals": [
+    {"type": "on", "object": "cube", "support": "platform"}
+  ],
+  "time_limit": 45
+}

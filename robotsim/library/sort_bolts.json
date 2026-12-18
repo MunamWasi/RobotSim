@@ -1,0 +1,17 @@
+{
+  "robotsim": "0.4",
+  "name": "Bolts into the bin",
+  "description": "Three steel bolts stand on the table. The magnet picks each one up and drops it in the bin.",
+  "group": "Sorting",
+  "order": 1,
+  "robot": {"head": "magnet"},
+  "world": {"table": "wood"},
+  "objects": [
+    {"type": "bin", "name": "bin", "at": [0.5, -0.22]},
+    {"type": "bolt", "count": 3, "at": {"x": [0.4, 0.62], "y": [0.0, 0.22]}, "yaw": "random"}
+  ],
+  "goals": [
+    {"type": "inside", "object": "bolt*", "container": "bin"}
+  ],
+  "time_limit": 60
+}

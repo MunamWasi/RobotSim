@@ -1,0 +1,18 @@
+{
+  "robotsim": "0.4",
+  "name": "Washer and nut",
+  "description": "An M12 bolt stands fixed on its head. The magnet sets a washer over it, then a nut: each slides down the shank and comes to rest on the one before. Threads are drawn, not simulated, so nothing is tightened.",
+  "group": "Hardware",
+  "order": 1,
+  "robot": {"head": "magnet"},
+  "objects": [
+    {"type": "hex_bolt", "name": "stud", "size": "M12", "length": "50 mm", "pose": "standing", "fixed": true, "at": [0.5, 0.0]},
+    {"type": "flat_washer", "name": "washer", "size": "M12", "at": {"x": [0.38, 0.62], "y": [0.12, 0.22]}},
+    {"type": "hex_nut", "name": "nut", "size": "M12", "at": {"x": [0.38, 0.62], "y": [-0.22, -0.12]}}
+  ],
+  "goals": [
+    {"type": "on", "object": "washer", "support": "stud"},
+    {"type": "on", "object": "nut", "support": "stud"}
+  ],
+  "time_limit": 60
+}

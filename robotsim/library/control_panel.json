@@ -1,0 +1,17 @@
+{
+  "robotsim": "0.4",
+  "name": "Control panel",
+  "description": "A button to press and a lever to throw, with nothing but a rod.",
+  "group": "Fixtures",
+  "order": 3,
+  "robot": {"head": "pusher"},
+  "objects": [
+    {"type": "button", "name": "button", "at": [0.5, 0.1]},
+    {"type": "lever", "name": "lever", "at": [0.5, -0.12]}
+  ],
+  "goals": [
+    {"type": "pressed", "object": "button"},
+    {"type": "joint", "object": "lever", "state": "on"}
+  ],
+  "time_limit": 45
+}

@@ -1,0 +1,140 @@
+#!/usr/bin/env bash
+# One command for RobotSim: sets up what is missing, starts the simulator
+# daemon and Studio together, and opens Studio in your browser.
+#
+#   ./run                    start everything (Ctrl+C stops everything)
+#   ./run --gui              also open the PyBullet window
+#   ./run test               run the test suite instead (./run test quick leaves out the long runs)
+#
+# Scenarios, from the same folder (./run help-scenarios lists every command):
+#
+#   ./run new my_cell        start scenarios/my_cell.json from the example
+#   ./run check my/my_cell   build it in the simulator and report what happens
+#   ./run solve my/my_cell   let the autopilot attempt it
+#   ./run catalog            every object, material, tool head and goal there is
+#   ./run guide              how to write a scenario, start to finish
+#   ./run mcp                serve all of this to an AI agent (see AGENTS.md)
+#   ./run runner ...         watch an agent or the autopilot in the PyBullet window
+#   ./run bench ...          score an agent, ./run replay FILE plays a recording back
+#
+# Extra arguments to a plain ./run are passed to the daemon: ./run --port 8766
+
+set -euo pipefail
+cd "$(dirname "$0")"
+ROOT="$(pwd)"
+
+# Everything this script says goes to stderr: under "./run mcp" stdout
+# belongs to the agent on the other end.
+say()  { printf '\033[1m[run]\033[0m %s\n' "$*" >&2; }
+fail() { printf '\033[1;31m[run]\033[0m %s\n' "$*" >&2; exit 1; }
+
+case "${1:-}" in
+  -h|--help) sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+esac
+
+# ---- Python: use .venv, creating it on first run ----
+if [ ! -x .venv/bin/python ]; then
+  command -v python3 >/dev/null 2>&1 || fail "python3 not found. Install Python 3.9 or newer from https://www.python.org/downloads/"
+  say "Creating the Python environment in .venv (first run only)"
+  python3 -m venv .venv
+fi
+PY=.venv/bin/python
+
+if ! "$PY" -c "import pybullet, numpy, websockets, robotsim" >/dev/null 2>&1; then
+  say "Installing Python packages (this can take a few minutes the first time)"
+  "$PY" -m pip install --quiet --upgrade pip >&2
+  "$PY" -m pip install --quiet -e ".[dev]" >&2
+fi
+
+# Hints that name a command ("then: ... check my/cell --solve") say it the way it was typed here.
+export ROBOTSIM_COMMAND="./run"
+
+case "${1:-}" in
+  test)
+    shift
+    if [ "${1:-}" = "quick" ]; then
+      # Everything except the long runs (the whole scenario library, the magnet lifts).
+      shift
+      exec "$PY" -m pytest -m "not slow" "$@"
+    fi
+    # With nothing more, pytest runs the tests folder (pyproject.toml); a path runs only that.
+    exec "$PY" -m pytest "$@" ;;
+  help-scenarios)
+    exec "$PY" -m robotsim --help ;;
+  catalog|example|new|validate|check|solve|render|scenarios|schema|guide|mcp)
+    # The scenario tools: the same as "python -m robotsim ...".
+    exec "$PY" -m robotsim "$@" ;;
+  bench|replay|runner)
+    tool="$1"; shift
+    exec "$PY" -m "robotsim.$tool" "$@" ;;
+esac
+
+# ---- Node: install Studio's packages when they are missing or out of date ----
+command -v npm >/dev/null 2>&1 || fail "npm not found. Install Node 20 or newer from https://nodejs.org"
+if [ ! -d studio-ui/node_modules ] || [ studio-ui/package.json -nt studio-ui/node_modules/.package-lock.json ]; then
+  say "Installing Studio's packages"
+  (cd studio-ui && npm install --no-fund --no-audit --loglevel=error)
+  touch studio-ui/node_modules/.package-lock.json 2>/dev/null || true
+fi
+
+# ---- Start the daemon in the background ----
+mkdir -p .run
+PORT=8765
+args=("$@")
+for ((i = 0; i < ${#args[@]}; i++)); do
+  [ "${args[$i]}" = "--port" ] && PORT="${args[$((i + 1))]:-$PORT}"
+done
+
+# A simulator left over from an earlier ./run here would hold the port. Stop that one, and
+# only that one: its process id was written down when it started.
+if [ -f .run/daemon.pid ]; then
+  old="$(cat .run/daemon.pid 2>/dev/null || true)"
+  if [ -n "$old" ] && ps -p "$old" -o command= 2>/dev/null | grep -q "robotsim.daemon"; then
+    say "Stopping the simulator left over from an earlier run"
+    kill "$old" >/dev/null 2>&1 || true
+    for _ in 1 2 3 4 5 6 7 8 9 10; do kill -0 "$old" 2>/dev/null || break; sleep 0.2; done
+  fi
+  rm -f .run/daemon.pid
+fi
+port_busy() {
+  "$PY" -c "import socket,sys; s=socket.socket(); s.settimeout(0.3); sys.exit(s.connect_ex(('127.0.0.1', $PORT)))" 2>/dev/null
+}
+if port_busy; then
+  fail "Port $PORT is in use by another program. Stop it, or start on another port: ./run --port $((PORT + 1))"
+fi
+
+say "Starting the simulator on port $PORT (log: .run/daemon.log)"
+"$PY" -m robotsim.daemon ${args[@]+"${args[@]}"} > .run/daemon.log 2>&1 &
+DAEMON=$!
+echo "$DAEMON" > .run/daemon.pid
+
+cleanup() {
+  trap - EXIT INT TERM
+  kill "$DAEMON" >/dev/null 2>&1 || true
+  wait "$DAEMON" 2>/dev/null || true
+  rm -f "$ROOT/.run/daemon.pid"
+  say "Stopped."
+}
+trap cleanup EXIT INT TERM
+
+for _ in $(seq 1 100); do
+  if port_busy; then
+    ready=1; break
+  fi
+  kill -0 "$DAEMON" 2>/dev/null || break
+  sleep 0.2
+done
+if [ -z "${ready:-}" ]; then
+  cat .run/daemon.log >&2
+  fail "The simulator did not start. Its output is above."
+fi
+
+# ---- Start Studio in the foreground and open it in the browser ----
+say "Starting Studio. Press Ctrl+C here to stop everything."
+cd studio-ui
+if [ "$PORT" = "8765" ]; then
+  npm run dev -- --open
+else
+  say "Studio connects to port 8765 by default: enter ws://127.0.0.1:$PORT on its connect screen."
+  npm run dev -- --open
+fi

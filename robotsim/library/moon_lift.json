@@ -1,0 +1,15 @@
+{
+  "robotsim": "0.4",
+  "name": "Lift on the Moon",
+  "description": "A 4 kg steel weight is more than this gripper holds on Earth: it slips out of the pads. Under the Moon's gravity it comes up easily.",
+  "group": "Physics",
+  "order": 1,
+  "world": {"gravity": "moon"},
+  "objects": [
+    {"type": "weight", "name": "weight", "mass_kg": 4.0, "at": [0.5, 0.0]}
+  ],
+  "goals": [
+    {"type": "lifted", "object": "weight", "height": 0.12}
+  ],
+  "time_limit": 40
+}

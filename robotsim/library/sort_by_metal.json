@@ -1,0 +1,22 @@
+{
+  "robotsim": "0.4",
+  "name": "Sort by metal",
+  "description": "Steel nuts and washers go in the bin. The aluminium bolt looks the part but must stay out: the magnet cannot feel it, so it sorts itself.",
+  "group": "Sorting",
+  "order": 2,
+  "robot": {"head": "magnet"},
+  "objects": [
+    {"type": "bin", "name": "steel_bin", "at": [0.5, 0.24], "color": "blue"},
+    {"type": "nut", "count": 2, "at": {"x": [0.4, 0.62], "y": [-0.2, 0.05]}},
+    {"type": "washer", "count": 2, "at": {"x": [0.4, 0.62], "y": [-0.2, 0.05]}},
+    {"type": "bolt", "name": "alu", "material": "aluminium", "at": {"x": [0.4, 0.62], "y": [-0.2, 0.05]}}
+  ],
+  "goals": [
+    {"type": "inside", "object": "nut*", "container": "steel_bin"},
+    {"type": "inside", "object": "washer*", "container": "steel_bin"}
+  ],
+  "keep": [
+    {"type": "not", "goal": {"type": "inside", "object": "alu", "container": "steel_bin"}}
+  ],
+  "time_limit": 90
+}

@@ -1,0 +1,15 @@
+{
+  "robotsim": "0.4",
+  "name": "Peg in the hole",
+  "description": "Fit the peg into the plate. The hole is only a little wider than the peg.",
+  "group": "Pick and place",
+  "order": 3,
+  "objects": [
+    {"type": "hole_plate", "name": "socket", "at": [0.55, 0.15]},
+    {"type": "peg", "name": "peg", "at": [0.42, -0.12]}
+  ],
+  "goals": [
+    {"type": "inside", "object": "peg", "container": "socket"}
+  ],
+  "time_limit": 45
+}

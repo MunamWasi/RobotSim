@@ -1,0 +1,14 @@
+{
+  "robotsim": "0.4",
+  "name": "Open the cupboard",
+  "description": "Take the handle and swing the door open. The hand has to follow the arc of the hinge.",
+  "group": "Fixtures",
+  "order": 2,
+  "objects": [
+    {"type": "door", "name": "cupboard", "at": [0.52, 0.2], "yaw": 90}
+  ],
+  "goals": [
+    {"type": "joint", "object": "cupboard", "state": "open"}
+  ],
+  "time_limit": 45
+}

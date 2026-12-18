@@ -1,0 +1,19 @@
+{
+  "robotsim": "0.4",
+  "name": "Tools away",
+  "description": "A 13 mm combination wrench, a 13 mm socket and a 6 mm hex key lie on the bench after the job. The gripper puts each one in the crate: the wrench across its shaft, the socket around its middle.",
+  "group": "Hardware",
+  "order": 3,
+  "objects": [
+    {"type": "crate", "name": "crate", "size": [0.26, 0.16, 0.06], "at": [0.5, 0.24]},
+    {"type": "combination_wrench", "name": "wrench", "size": "13 mm", "at": [0.5, -0.02], "yaw": 20},
+    {"type": "drive_socket", "name": "socket", "size": "13 mm", "at": [0.38, -0.16]},
+    {"type": "hex_key", "name": "key", "size": "6 mm", "at": [0.62, -0.16], "yaw": -30}
+  ],
+  "goals": [
+    {"type": "inside", "object": "wrench", "container": "crate"},
+    {"type": "inside", "object": "socket", "container": "crate"},
+    {"type": "inside", "object": "key", "container": "crate"}
+  ],
+  "time_limit": 90
+}

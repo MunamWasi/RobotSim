@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robotsim"
+version = "0.6.0"
+description = "A small, hackable 6-axis robot arm simulator with an agent API, benchmarks and a web studio"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pybullet>=3.2.0",
+    "numpy>=1.24",
+    "websockets>=11,<12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+# The LLM agent. The Anthropic SDK needs Python 3.10 or newer.
+llm = ["anthropic>=1.0; python_version >= '3.10'"]
+
+[project.scripts]
+robotsim = "robotsim.cli:main"
+robotsim-run = "robotsim.runner:main"
+robotsim-bench = "robotsim.bench:main"
+robotsim-replay = "robotsim.replay:main"
+robotsim-daemon = "robotsim.daemon:main"
+
+[tool.setuptools]
+packages = ["robotsim"]
+
+[tool.setuptools.package-data]
+robotsim = ["library/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: runs that take a minute or more together; `./run test quick` leaves them out"]

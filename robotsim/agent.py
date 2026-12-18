@@ -1,0 +1,6 @@
+from __future__ import annotations
+from typing import Protocol, Dict, Any
+
+class AgentProtocol(Protocol):
+    def reset(self, obs: Dict[str, Any], info: Dict[str, Any]) -> None: ...
+    def act(self, obs: Dict[str, Any]) -> Dict[str, Any]: ...

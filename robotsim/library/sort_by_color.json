@@ -1,0 +1,18 @@
+{
+  "robotsim": "0.4",
+  "name": "Sort by colour",
+  "description": "Two red cubes and two blue ones, scattered. Each goes on the patch of its own colour.",
+  "group": "Sorting",
+  "order": 3,
+  "objects": [
+    {"type": "zone", "name": "red_patch", "at": [0.62, -0.2], "size": [0.16, 0.16], "color": "red"},
+    {"type": "zone", "name": "blue_patch", "at": [0.62, 0.2], "size": [0.16, 0.16], "color": "blue"},
+    {"type": "box", "name": "red_cube", "count": 2, "size": 0.04, "color": "red", "at": {"x": [0.36, 0.5], "y": [-0.2, 0.2]}, "yaw": "random"},
+    {"type": "box", "name": "blue_cube", "count": 2, "size": 0.04, "color": "blue", "at": {"x": [0.36, 0.5], "y": [-0.2, 0.2]}, "yaw": "random"}
+  ],
+  "goals": [
+    {"type": "in_zone", "object": "red_cube*", "zone": "red_patch"},
+    {"type": "in_zone", "object": "blue_cube*", "zone": "blue_patch"}
+  ],
+  "time_limit": 90
+}

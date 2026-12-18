@@ -1,0 +1,17 @@
+{
+  "robotsim": "0.4",
+  "name": "On ice",
+  "description": "The same puck and the same push as Shuffleboard, on a sheet of ice. It keeps going, so the strokes have to be gentle.",
+  "group": "Physics",
+  "order": 2,
+  "robot": {"head": "pusher"},
+  "objects": [
+    {"type": "mat", "name": "rink", "at": [0.52, 0.02], "size": [0.5, 0.56], "material": "ice"},
+    {"type": "zone", "name": "goal", "on": "rink", "offset": [0.1, 0.14], "size": [0.14, 0.14], "color": "green"},
+    {"type": "puck", "name": "puck", "on": "rink", "offset": [-0.1, -0.12]}
+  ],
+  "goals": [
+    {"type": "in_zone", "object": "puck", "zone": "goal"}
+  ],
+  "time_limit": 120
+}

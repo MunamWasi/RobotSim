@@ -1,0 +1,134 @@
+/* Design tokens. One warm-neutral gray family, one accent, and status colours
+   that are only ever used for status. Depth on dark comes from lighter
+   surfaces, not from borders or shadows. */
+
+:root {
+  color-scheme: dark;
+
+  --canvas: #0d0d0d;
+  --surface: #141414;
+  --raised: #1d1d1c;
+  --hover: #191918;
+  --active: #232322;
+  --line: #242423;
+  --line-strong: #323231;
+
+  --text-strong: #ededec;
+  --text: #a3a3a0;
+  --text-faint: #6f6f6c;
+
+  --accent: #f26a1f;
+  --accent-hover: #ff7a30;
+  --accent-ink: #1b0d04;
+  --accent-soft: rgba(242, 106, 31, 0.14);
+
+  --success: #3fb97f;
+  --danger: #ec5d5e;
+  --warning: #e0a030;
+
+  --float-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 12px 32px -8px rgba(0, 0, 0, 0.6);
+
+  --font: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --control: 30px;
+  --row: 28px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --canvas: #f0f0ef;
+  --surface: #eeeeec;
+  --raised: #ffffff;
+  --hover: #e8e8e6;
+  --active: #e2e2e0;
+  --line: #dfdfdc;
+  --line-strong: #cfcfcc;
+
+  --text-strong: #1c1c1b;
+  --text: #5f5f5c;
+  --text-faint: #8f8f8b;
+
+  --accent: #e8590c;
+  --accent-hover: #d84f06;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(232, 89, 12, 0.12);
+
+  --success: #1f9d63;
+  --danger: #d43d3f;
+  --warning: #b97a0a;
+
+  --float-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 12px 28px -10px rgba(0, 0, 0, 0.22);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.4;
+  font-feature-settings: "cv11", "ss03", "calt";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: default;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "cv11", "zero" 0;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

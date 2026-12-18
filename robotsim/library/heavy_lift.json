@@ -1,0 +1,15 @@
+{
+  "robotsim": "0.4",
+  "name": "Heavy lift",
+  "description": "A 3 kg weight is too much for the stock robot. This one squeezes four times as hard and has stronger joints.",
+  "group": "Robot design",
+  "order": 1,
+  "robot": {"head": {"type": "gripper", "force": 80}, "strength": 1.5},
+  "objects": [
+    {"type": "weight", "name": "weight", "mass_kg": 3.0, "at": [0.5, 0.0]}
+  ],
+  "goals": [
+    {"type": "lifted", "object": "weight", "height": 0.12}
+  ],
+  "time_limit": 40
+}

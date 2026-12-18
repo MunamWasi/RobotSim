@@ -1,0 +1,17 @@
+{
+  "robotsim": "0.4",
+  "name": "Tidy the bench",
+  "description": "A hammer and a screwdriver lie about. Put both in the tray. Each is taken where its weight sits.",
+  "group": "Pick and place",
+  "order": 4,
+  "objects": [
+    {"type": "tray", "name": "tray", "at": [0.52, 0.22], "size": [0.3, 0.16, 0.03], "fixed": true},
+    {"type": "hammer", "name": "hammer", "at": [0.45, -0.12], "yaw": 30},
+    {"type": "screwdriver", "name": "screwdriver", "at": [0.66, -0.04], "yaw": -50}
+  ],
+  "goals": [
+    {"type": "inside", "object": "hammer", "container": "tray"},
+    {"type": "inside", "object": "screwdriver", "container": "tray"}
+  ],
+  "time_limit": 90
+}
